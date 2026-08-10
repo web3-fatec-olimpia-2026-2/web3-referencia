@@ -1,4 +1,4 @@
-# Aula 02 - Migrations e Banco
+# Aula 02
 
 Repositório de referência de **Desenvolvimento Web III** (ISW-030) — FATEC Olímpia, 2026/2.
 Esta branch, `aula02`, continua o Hello World da `aula-01` e acrescenta a **persistência de dados**: o primeiro `model` do Django.
@@ -9,7 +9,7 @@ Esta branch, `aula02`, continua o Hello World da `aula-01` e acrescenta a **pers
 
 Na `aula-01`, o projeto respondia a uma requisição com uma página (o Hello World, na app `saudacao`). Mas nada ficava guardado — desligou o servidor, perdeu tudo.
 
-A `aula-02` resolve isso. Foi criada uma aplicação nova, `reservas`, com um **model** — a estrutura que vira uma tabela no banco de dados.
+A `aula02` resolve isso. Foi criada uma aplicação nova, `reservas`, com um **model** — a estrutura que vira uma tabela no banco de dados — e o model foi registrado no **Django Admin**, uma tela pronta para cadastrar e ver os dados.
 
 **Conceitos da aula:**
 
@@ -19,6 +19,7 @@ A `aula-02` resolve isso. Foi criada uma aplicação nova, `reservas`, com um **
   - `makemigrations` lê a classe e escreve a *receita* da tabela (a planta da obra);
   - `migrate` executa a receita e cria a tabela de verdade (levanta a parede).
 - **Migração = controle de versão do banco.** É o mesmo princípio do Git, mas para a estrutura dos dados. Por isso versionamos a migração, não o arquivo do banco.
+- **Django Admin.** Registrando o model em `admin.py`, o Django gera automaticamente uma tela de administração para cadastrar, ver, editar e apagar registros. A tela nasce da classe: os campos do formulário são os atributos do model.
 
 **O model criado** (`reservas/models.py`):
 
@@ -39,6 +40,7 @@ class Hospede(models.Model):
 | `reservas/models.py` | Model `Hospede` |
 | `reservas/migrations/0001_initial.py` | Migração que cria a tabela |
 | `portal/settings.py` | App `reservas` registrada em `INSTALLED_APPS` |
+| `reservas/admin.py` | Model `Hospede` registrado no Django Admin |
 
 > No GitHub, dá para ver a diferença exata comparando as branches:
 > `aula-01...aula02`
@@ -78,11 +80,19 @@ python3 manage.py migrate
 ```
 *O arquivo do banco (`db.sqlite3`) não vem no repositório — ele é recriado aqui, a partir das migrações. É para isso que elas existem.*
 
-**6. Rodar o servidor:**
+**6. Criar um usuário administrador** (para entrar no Admin):
+```bash
+python3 manage.py createsuperuser
+```
+*A senha não aparece enquanto você digita — é normal.*
+
+**7. Rodar o servidor:**
 ```bash
 python3 manage.py runserver
 ```
-Abra no navegador: `http://127.0.0.1:8000`
+Abra no navegador:
+- Hello World (aula-01): `http://127.0.0.1:8000`
+- **Admin — cadastrar hóspedes:** `http://127.0.0.1:8000/admin`
 
 ---
 
@@ -97,6 +107,7 @@ web3-referencia/
 ├── saudacao/             ← app da aula-01 (Hello World)
 └── reservas/             ← app da aula02 (dados)
     ├── models.py         ← o model Hospede
+    ├── admin.py          ← registra o model no Django Admin
     └── migrations/       ← as receitas das tabelas
 ```
 
